@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Tutorial Week 1</title>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: #f4f6fb;
+      color: #1a1a2e;
+      padding: 32px 16px;
+    }
+
+    .container {
+      max-width: 820px;
+      margin: 0 auto;
+    }
+
+    .title-box {
+      background: linear-gradient(135deg, #1A73E8, #0d47a1);
+      color: white;
+      border-radius: 12px;
+      padding: 28px 32px;
+      text-align: center;
+      margin-bottom: 20px;
+      box-shadow: 0 4px 16px rgba(26,115,232,0.3);
+    }
+    .title-box h1 { font-size: 2rem; font-weight: 700; }
+    .title-box p  { font-size: 0.95rem; opacity: 0.85; margin-top: 6px; }
+
+    .overview {
+      background: white;
+      border: 1px solid #dde3f0;
+      border-radius: 8px;
+      padding: 14px 20px;
+      display: flex;
+      gap: 24px;
+      flex-wrap: wrap;
+      margin-bottom: 32px;
+      font-size: 0.9rem;
+    }
+    .overview span { font-weight: 600; }
+    .tag {
+      display: inline-block;
+      padding: 2px 10px;
+      border-radius: 20px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      margin-left: 6px;
+    }
+    .tag-blue   { background: #e8f0fe; color: #1A73E8; }
+    .tag-green  { background: #e6f4ea; color: #1E8C45; }
+    .tag-orange { background: #fff3e0; color: #E07B00; }
+
+    .hour-header {
+      border-radius: 8px;
+      padding: 12px 20px;
+      color: white;
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin-bottom: 20px;
+      letter-spacing: 0.5px;
+    }
+    .hour-blue  { background: linear-gradient(90deg, #1A73E8, #4a90e2); }
+    .hour-green { background: linear-gradient(90deg, #1E8C45, #43a868); }
+
+    .card {
+      background: white;
+      border-radius: 10px;
+      border-left: 5px solid;
+      padding: 20px 24px;
+      margin-bottom: 14px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    }
+    .card-blue   { border-color: #1A73E8; }
+    .card-orange { border-color: #E07B00; background: #fffdf7; }
+
+    .card-label {
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 10px;
+    }
+    .label-blue   { color: #1A73E8; }
+    .label-orange { color: #E07B00; }
+
+    .card p, .card li { font-size: 0.97rem; line-height: 1.7; }
+    .card ol, .card ul { padding-left: 20px; margin-top: 8px; }
+
+    .hint {
+      background: #fffde7;
+      border-left: 4px solid #F9A825;
+      border-radius: 6px;
+      padding: 10px 16px;
+      margin-top: 14px;
+      font-size: 0.88rem;
+      color: #5a4000;
+    }
+    .hint strong { color: #E07B00; }
+
+    .answer-toggle { margin-top: 14px; }
+    .answer-toggle summary {
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #1E8C45;
+      background: #e6f4ea;
+      border: 1px solid #a8d5b5;
+      border-radius: 20px;
+      padding: 6px 16px;
+      user-select: none;
+      list-style: none;
+      transition: background 0.2s;
+    }
+    .answer-toggle summary:hover { background: #c8ecd2; }
+    .answer-toggle summary::before { content: "▶"; font-size: 0.7rem; }
+    details[open] summary::before { content: "▼"; }
+
+    .answer-box {
+      background: #f0fff4;
+      border: 1px solid #a8d5b5;
+      border-radius: 8px;
+      padding: 14px 20px;
+      margin-top: 10px;
+      font-size: 0.95rem;
+      line-height: 1.8;
+    }
+    .answer-box ul { padding-left: 0; list-style: none; }
+    .answer-box ul li { margin-bottom: 4px; }
+    .answer-box ul li strong { color: #1E8C45; }
+
+    .divider {
+      border: none;
+      border-top: 2px dashed #dde3f0;
+      margin: 32px 0;
+    }
+
+    footer {
+      text-align: center;
+      font-size: 0.8rem;
+      color: #999;
+      margin-top: 40px;
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+
+  <div class="title-box">
+    <h1>Tutorial Week 1</h1>
+    <p>Mathematics &middot; UvA &middot; 2025</p>
+  </div>
+
+  <div class="overview">
+    <div>📘 <span>First Hour</span><span class="tag tag-blue">Problems 1–4</span></div>
+    <div>📗 <span>Second Hour</span><span class="tag tag-green">Problems 5–6</span></div>
+    <div>⭐ <span>Bonus</span><span class="tag tag-orange">2 challenge problems</span></div>
+  </div>
+
+  <!-- FIRST HOUR -->
+  <div class="hour-header hour-blue">📘 First Hour</div>
+
+  <div class="card card-blue">
+    <div class="card-label label-blue">Problem 1</div>
+    <p>Simplify the following function as much as possible:</p>
+    <p>\[ \left(u^{2} v^{4} \sqrt{w}\right)^{4} \cdot (2u^{3})^{3} \cdot (-4u^{3})^{5} \]</p>
+    <details class="answer-toggle">
+      <summary>Show Answer</summary>
+      <div class="answer-box">\( -8192 \cdot u^{32} v^{16} w^{2} \)</div>
+    </details>
+  </div>
+
+  <div class="card card-blue">
+    <div class="card-label label-blue">Problem 2</div>
+    <p>Solve the following equation:</p>
+    <p>\[ \frac{1}{(x+4)^{2}} + \frac{5}{x+4} - 36 = 0 \]</p>
+    <details class="answer-toggle">
+      <summary>Show Answer</summary>
+      <div class="answer-box">
+        \( x = \dfrac{-37}{9} \) &ensp; or &ensp; \( x = \dfrac{-15}{4} \)
+      </div>
+    </details>
+  </div>
+
+  <div class="card card-blue">
+    <div class="card-label label-blue">Problem 3</div>
+    <p>Find the domain and range of the function \( y = 1 - \sqrt{3 - x} \).</p>
+    <details class="answer-toggle">
+      <summary>Show Answer</summary>
+      <div class="answer-box">
+        \( D_f\colon x \leq 3 \qquad R_f\colon y \leq 1 \)
+      </div>
+    </details>
+  </div>
+
+  <div class="card card-blue">
+    <div class="card-label label-blue">Problem 4</div>
+    <p>Solve the following inequality:</p>
+    <p>\[ x^{2} + 2 \geq 2x^{2} - 3x - 4 \]</p>
+    <details class="answer-toggle">
+      <summary>Show Answer</summary>
+      <div class="answer-box">
+        \[ \frac{3 - \sqrt{33}}{2} \leq x \leq \frac{3 + \sqrt{33}}{2} \]
+      </div>
+    </details>
+  </div>
+
+  <div class="card card-orange">
+    <div class="card-label label-orange">⭐ Bonus Problem (Challenging) — If finished</div>
+    <ol type="a">
+      <li>Solve the inequality: \( \sqrt{2t - 5} > -1 \)</li>
+      <li style="margin-top:8px;">Solve the inequality: \( x^{3} - 5x^{2} - 3x + 3 \leq 0 \)</li>
+    </ol>
+    <div class="hint">
+      <strong>💡 Hint:</strong> \( x = -1 \) is one of the solutions to the equality in part (b).
+    </div>
+    <details class="answer-toggle">
+      <summary>Show Answer</summary>
+      <div class="answer-box">
+        <strong>a)</strong> \( t \geq \dfrac{5}{2} \)<br><br>
+        <strong>b)</strong> \( x \leq -1 \) &ensp; or &ensp; \( 3 - \sqrt{6} \leq x \leq 3 + \sqrt{6} \)
+      </div>
+    </details>
+  </div>
+
+  <hr class="divider"/>
+
+  <!-- SECOND HOUR -->
+  <div class="hour-header hour-green">📗 Second Hour</div>
+
+  <div class="card card-blue">
+    <div class="card-label label-blue">Problem 5</div>
+    <p>For which values of \(q\) does the following equation have zero, one, or two solutions?</p>
+    <p>\[ x^2 + qx + 5 = 0 \]</p>
+    <details class="answer-toggle">
+      <summary>Show Answer</summary>
+      <div class="answer-box">
+        <ul>
+          <li><strong>One solution:</strong> \( q = \pm 2\sqrt{5} \)</li>
+          <li><strong>Zero solutions:</strong> \( -2\sqrt{5} < q < 2\sqrt{5} \)</li>
+          <li><strong>Two solutions:</strong> \( q < -2\sqrt{5} \) or \( q > 2\sqrt{5} \)</li>
+        </ul>
+      </div>
+    </details>
+  </div>
+
+  <div class="card card-blue">
+    <div class="card-label label-blue">Problem 6</div>
+    <p>Solve: \(\displaystyle 2x > \dfrac{3 - 8x}{2x - 2}\)</p>
+    <details class="answer-toggle">
+      <summary>Show Answer</summary>
+      <div class="answer-box">
+        \[ \frac{-3}{2} < x < \frac{1}{2} \quad \text{or} \quad x > 1 \]
+      </div>
+    </details>
+  </div>
+
+  <div class="card card-orange">
+    <div class="card-label label-orange">⭐ Bonus Problem (Challenging) — If finished</div>
+    <ol type="a">
+      <li>Simplify: \(\dfrac{a^4 - 16}{a + 2}\) &ensp; (\(a \neq -2\))</li>
+      <li style="margin-top:8px;">
+        Determine all solutions of:
+        \[ \left(\frac{2}{5}x - \frac{3}{4}\right)\left(\frac{1}{6}x + \frac{3}{7}\right) \geq 0 \]
+      </li>
+    </ol>
+    <details class="answer-toggle">
+      <summary>Show Answer</summary>
+      <div class="answer-box">
+        <strong>a)</strong> \( a^3 - 2a^2 + 4a - 8 \) &ensp; (\(a \neq -2\))<br><br>
+        <strong>b)</strong> \( x \leq \dfrac{-18}{7} \) &ensp; or &ensp; \( x \geq \dfrac{15}{8} \)
+      </div>
+    </details>
+  </div>
+
+  <footer>© 2025 UvA. All rights reserved.</footer>
+
+</div>
+</body>
+</html>
